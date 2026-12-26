@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#153e39">
+  <title>VyaparKit · Shop tools</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="mast"><div class="shell brand"><div><span class="eyebrow">OPEN SOURCE · LOCAL FIRST</span><h1>VyaparKit<span>.</span></h1><p>Simple tools for the shops that keep India moving.</p></div><span class="pill">● Local data only</span></div></header>
+  <main class="shell">
+    <nav class="tabs" aria-label="Workspaces"><button class="tab active" data-tab="quotation" aria-pressed="true">01 &nbsp; Quotations</button><button class="tab" data-tab="stock" aria-pressed="false">02 &nbsp; Stock list</button><button class="tab" data-tab="labels" aria-pressed="false">03 &nbsp; SKU labels</button></nav>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <section id="quotation" class="workspace">
+      <div class="sectionHead"><div><h2>Prepare a quotation</h2><p>Enter a price before GST. Choose the applicable GST rate yourself.</p></div><button class="subtle" id="clear-quote">Clear quotation</button></div>
+      <div class="card">
+        <div class="fields two"><label>Shop / issuer<input id="issuer" maxlength="120" placeholder="Your shop name"></label><label>Customer / reference<input id="customer" maxlength="120" placeholder="Optional"></label><label>Quotation number<input id="reference" maxlength="50" placeholder="Optional"></label><label>Date<input type="date" id="quote-date"></label></div>
+        <h3>Add an item</h3><form id="quote-form">
+          <div class="fields"><label>From stock<select id="stock-picker"><option value="">Enter manually</option></select></label><label class="wide-field">Description<input id="qname" maxlength="140" required placeholder="Product or service"></label><label>Quantity<input id="qquantity" type="number" min=".001" max="100000" step=".001" value="1" required></label><label>Unit price (₹)<input id="qprice" type="number" min="0" max="1000000000" step=".01" required placeholder="0.00"></label><label>GST %<input id="qtax" type="number" min="0" max="100" step=".01" value="0" required></label></div>
+          <button class="primary" type="submit">+ Add item</button>
+        </form>
+      </div>
+      <div class="card"><div id="quote-lines" class="tablewrap"></div><dl class="totals"><div><dt>Subtotal</dt><dd id="subtotal">₹0.00</dd></div><div><dt>GST</dt><dd id="tax-total">₹0.00</dd></div><div class="grand"><dt>Quotation total</dt><dd id="grand-total">₹0.00</dd></div></dl><div class="actions"><button id="print-quote" class="primary">Print / save PDF</button><button id="copy-quote" class="subtle">Copy quote text</button></div><p class="hint">This is an estimate, not a tax invoice. GST arithmetic uses your selected percentage and rounds each line to the nearest paise.</p></div>
+    </section>
+    <section id="stock" class="workspace" hidden>
+      <div class="sectionHead"><div><h2>Stock list</h2><p>Keep product codes, quantities, unit prices and chosen tax rates together.</p></div><span id="stock-count" class="pill light">0 products</span></div>
+      <div class="card"><h3 id="stock-form-title">Add a product</h3><form id="stock-form"><div class="fields"><label>SKU<input id="ssku" maxlength="48" required placeholder="ITEM-01"></label><label class="wide-field">Product name<input id="sname" maxlength="140" required></label><label>Quantity<input id="squantity" type="number" min="0" max="100000" step=".001" value="0" required></label><label>Unit price (₹)<input id="sprice" type="number" min="0" max="1000000000" step=".01" required></label><label>GST %<input id="stax" type="number" min="0" max="100" step=".01" value="0" required></label></div><div class="actions"><button class="primary" type="submit" id="save-stock">+ Add product</button><button class="subtle" type="button" id="cancel-stock" hidden>Cancel edit</button></div></form></div>
+      <div class="card"><div class="sectionHead"><label>Filter products<input id="filter-stock" type="search" placeholder="SKU or name"></label><div class="actions"><button class="subtle" id="export-stock">Export CSV</button><button class="subtle" id="import-stock">Import CSV</button><input id="csv-input" type="file" accept=".csv,text/csv" hidden></div></div><div id="stock-table" class="tablewrap"></div><p class="hint">CSV import replaces this stock list after confirmation. Columns: <code>sku,name,quantity,price,tax</code>. Export before importing as a backup.</p></div>
+    </section>
+    <section id="labels" class="workspace" hidden>
+      <div class="sectionHead"><div><h2>Print SKU labels</h2><p>Choose a product from your stock list and print clear, reusable price labels.</p></div></div>
+      <div class="card"><div class="fields two"><label>Product<select id="label-picker"><option value="">Select product</option></select></label><label>Copies<input id="label-count" type="number" min="1" max="60" step="1" value="6"></label><label class="check"><input type="checkbox" id="label-price" checked> Include unit price (before GST)</label></div><button class="primary" id="print-labels">Print selected labels</button></div><div id="label-preview" class="labelgrid"></div><p class="hint">These are readable text labels, not barcodes. Print at actual size and test alignment before using label sheets.</p>
+    </section>
+    <footer>VyaparKit · No account, no tracking, no paid API. Data is saved in this browser when storage is available. Export stock regularly and avoid entering sensitive information on shared devices.</footer>
+  </main>
+  <section class="printsheet" id="printsheet" aria-hidden="true"></section>
+  <script type="module" src="./src/app.mjs"></script>
+</body></html>
